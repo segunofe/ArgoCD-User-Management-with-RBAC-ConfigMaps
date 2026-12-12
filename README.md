@@ -148,7 +148,8 @@ kubectl -n argocd patch configmap argocd-rbac-cm \
 
 > **Note:** To create the *account* I used the `argocd-cm` ConfigMap. To create the *role* I used the `argocd-rbac-cm` ConfigMap.
 
-![Patch RBAC ConfigMap](images/13-patch-rbac-cm.png)
+<img width="1042" height="112" alt="Screenshot 2026-12-06 041251" src="https://github.com/user-attachments/assets/4f5cfbea-c125-4588-99cd-83a523b01d7f" />
+
 
 Verify the change:
 
@@ -156,7 +157,8 @@ Verify the change:
 kubectl get cm argocd-rbac-cm -n argocd -o yaml
 ```
 
-![RBAC ConfigMap after](images/14-rbac-cm-after.png)
+<img width="1032" height="508" alt="Screenshot 2026-12-06 041547" src="https://github.com/user-attachments/assets/58278e73-cfe5-48e4-8657-de0d7f3df36e" />
+
 
 ## Step 8: Log in as `alice` and create the application again
 
@@ -177,15 +179,18 @@ argocd app sync demo-app
 
 **Before sync**
 
-![Before sync](images/15-before-sync.png)
+<img width="851" height="778" alt="Screenshot 2026-12-06 042544" src="https://github.com/user-attachments/assets/59d34fa8-7e6e-463b-9fbd-d2f013071cdb" />
+
 
 **After sync**
 
-![After sync](images/16-after-sync.png)
+<img width="1033" height="740" alt="Screenshot 2026-12-06 042638" src="https://github.com/user-attachments/assets/6a15d5f0-eeac-46e4-a7ec-a6f0532ba612" />
+
 
 **CLI output**
 
-![CLI sync](images/17-cli-sync.png)
+<img width="1327" height="697" alt="Screenshot 2026-12-06 042838" src="https://github.com/user-attachments/assets/d8920862-e755-4990-83f3-bf69adf68da3" />
+
 
 ## Step 10: Can `alice` delete applications?
 
@@ -195,7 +200,7 @@ argocd account can-i delete applications '*'
 
 **Result: `no`** ❌
 
-![Can alice delete](images/18-can-i-delete.png)
+<img width="748" height="85" alt="Screenshot 2026-12-06 042947" src="https://github.com/user-attachments/assets/72697113-b160-4273-86cf-95aeaa41e586" />
 
 ---
 
