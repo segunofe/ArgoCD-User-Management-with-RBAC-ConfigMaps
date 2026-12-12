@@ -35,13 +35,16 @@ ArgoCD starts with only **1** account (`admin`).
 kubectl -n argocd get cm argocd-cm
 ```
 
-![argocd-cm data fields](images/02-argocd-cm-data.png)
+<img width="587" height="75" alt="Screenshot 2026-12-06 033809" src="https://github.com/user-attachments/assets/7701118e-d38d-489b-a4d1-6ce2ab5fcc5a" />
+
+
 
 ## Step 3: Create a new account `alice`
 
 Task: create an account named `alice` with the `apiKey` and `login` capabilities.
 
-![Lab task](images/03-lab-task.png)
+<img width="553" height="447" alt="Screenshot 2026-12-06 033925" src="https://github.com/user-attachments/assets/1125a3db-ae41-4786-aacf-e9db24bccd1a" />
+
 
 Check the namespaces and ConfigMaps first:
 
@@ -50,8 +53,10 @@ kubectl get namespace
 kubectl get configmaps -n argocd
 ```
 
-![Namespaces](images/04-get-namespace.png)
-![ConfigMaps](images/05-get-configmaps.png)
+<img width="400" height="190" alt="Screenshot 2026-12-06 034339" src="https://github.com/user-attachments/assets/4517da9b-b5f0-47e8-964e-63bfd8a07621" />
+
+<img width="502" height="245" alt="Screenshot 2026-12-06 034321" src="https://github.com/user-attachments/assets/6ee957a2-b540-453d-9611-d173efcdffa0" />
+
 
 Check the content of `argocd-cm` before the change:
 
@@ -59,7 +64,8 @@ Check the content of `argocd-cm` before the change:
 kubectl describe cm argocd-cm -n argocd
 ```
 
-![ConfigMap before](images/06-configmap-before.png)
+<img width="1032" height="405" alt="Screenshot 2026-12-06 034600" src="https://github.com/user-attachments/assets/a760cf60-af90-49de-b1df-98bf6fbf9e2e" />
+
 
 Apply the patch:
 
@@ -68,7 +74,8 @@ kubectl -n argocd patch configmap argocd-cm \
   --patch='{"data":{"accounts.alice": "apiKey,login"}}'
 ```
 
-![Patch argocd-cm](images/07-patch-argocd-cm.png)
+<img width="1037" height="82" alt="Screenshot 2026-12-06 034645" src="https://github.com/user-attachments/assets/cc51a09e-7a0c-4811-a86b-9fcbcfd38ecb" />
+
 
 Confirm it worked:
 
@@ -76,7 +83,8 @@ Confirm it worked:
 kubectl describe cm argocd-cm -n argocd
 ```
 
-![ConfigMap after](images/08-configmap-after.png)
+<img width="695" height="437" alt="Screenshot 2026-12-06 035039" src="https://github.com/user-attachments/assets/46d35f7b-2f7b-4e14-a1f2-c209f17ffd1c" />
+
 
 ## Step 4: Set a password for `alice`
 
@@ -90,7 +98,8 @@ You will be prompted for:
 - New password for `alice`
 - Confirmation of the new password
 
-![Update password](images/09-update-password.png)
+<img width="751" height="172" alt="Screenshot 2026-12-06 035811" src="https://github.com/user-attachments/assets/b7ba8b9b-0fae-4293-a77b-a2d31c907641" />
+
 
 ## Step 5: Log in as `alice` and try to create an application
 
@@ -109,8 +118,11 @@ Use these details:
 
 **Result: ❌ Could not create the application.** A new account has no permissions by default.
 
-![Permission denied](images/10-permission-denied.png)
-![Create app form](images/11-create-app-form.png)
+<img width="370" height="185" alt="Screenshot 2026-12-06 040352" src="https://github.com/user-attachments/assets/f1d16da6-14ee-4926-89f3-13334f6e6435" />
+
+
+<img width="1662" height="908" alt="Screenshot 2026-12-06 040323" src="https://github.com/user-attachments/assets/fe367e4e-bd52-481e-b860-f407ee320cab" />
+
 
 ## Step 6: Find where RBAC policies are stored
 
@@ -120,7 +132,8 @@ RBAC policies are stored in the **`argocd-rbac-cm`** ConfigMap.
 kubectl get cm argocd-rbac-cm -n argocd -o yaml
 ```
 
-![RBAC ConfigMap before](images/12-rbac-cm-before.png)
+<img width="1036" height="407" alt="Screenshot 2026-12-06 040802" src="https://github.com/user-attachments/assets/fe022c96-5188-421f-a417-0c1320816825" />
+
 
 ## Step 7: Create a role and assign it to `alice`
 
