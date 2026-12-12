@@ -22,13 +22,12 @@ A hands-on lab that creates a local ArgoCD user (`alice`), shows that a new user
 ```bash
 argocd account list
 ```
-<img width="435" height="82" alt="Screenshot 2026-12-06 033652" src="https://github.com/user-attachments/assets/9a42f229-6d1c-4483-92c2-14906f1d4209" />
+
 
 
 ArgoCD starts with only **1** account (`admin`).
 
-![Account list](images/01-account-list.png)
-
+<img width="435" height="82" alt="Screenshot 2026-12-06 033652" src="https://github.com/user-attachments/assets/9a42f229-6d1c-4483-92c2-14906f1d4209" />
 ## Step 2: Inspect the `argocd-cm` ConfigMap
 
 ```bash
